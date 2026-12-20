@@ -18,5 +18,10 @@ fn main() {
 
     // 03: empty window [4,4) returns 0 extents
     assert(fs_sparse::data_extents(sf, 4, 4, ex2, tot) == 0 && ex2.len == 0 && tot == 0);
+
+    // 04: invalid write_extent / punch_hole bounds & ok diagnostic
+    assert(fs_sparse::write_extent(sf, -1, 2) == 1);
+    assert(fs_sparse::punch_hole(sf, 0, 99) == 1);
+    assert(fs_sparse::sparse_diagnostic(0) == "ok");
     print("E2E OK");
 }

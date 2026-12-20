@@ -1,0 +1,8 @@
+{
+  "scope": "稀疏文件数据区段映射表，按块追踪已分配数据区与隐式零洞，支持打洞与窗口内数据区段聚合查询。",
+  "domain": "在 16 块文件写入两段数据并打洞后，枚举窗口起点 -1..16 与终点 0..17，核对区段计数与已分配字节和。",
+  "mutant": [
+    "if start < 0 || end_pos < start || end_pos > sf.size",
+    "if start < 0 || end_pos <= start || end_pos > sf.size"
+  ]
+}

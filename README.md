@@ -1,6 +1,6 @@
 # k-fs-sparse
 
-K0116 · 稀疏文件操作 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0116 · 稀疏文件操作 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 稀疏文件数据区段映射表，按块追踪已分配数据区与隐式零洞，支持打洞与窗口内数据区段聚合查询。
 
@@ -11,7 +11,7 @@ K0116 · 稀疏文件操作 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import fs_sparse;`：
 
 ```sh
-k add kense-labs/k-fs-sparse --version "^0.1.0"
+k add kense-labs/k-fs-sparse --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,6 +1,6 @@
 namespace fs_sparse;
 import std;
-import .internal.core;
+import .internal.fs_sparse_core;
 
 struct Extent {
     offset: i64 = 0,
@@ -55,5 +55,5 @@ fn data_extents(sf: SparseFile&, start: i64, end_pos: i64, extents: Extent[>..]&
 }
 
 fn verify_bytes(sf: SparseFile&, s: i64, e: i64, got: i64) -> bool {
-    return core::count_allocated(sf.allocated, s, e) == got;
+    return fs_sparse_core::count_allocated(sf.allocated, s, e) == got;
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace fs_sparse_core;
 import std;
 
 fn count_allocated(alloc: bool[64], s: i64, e: i64) -> i64 {

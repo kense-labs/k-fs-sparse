@@ -12,28 +12,28 @@ struct SparseFile {
     allocated: bool[64] = [false; 64],
 }
 
-fn sparse_diagnostic(rc: i64) -> const u8[:] {
+inline fn sparse_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "range out of sparse file bounds";
 }
 
-fn write_extent(sf: SparseFile&, start: i64, len: i64) -> i64 {
+inline fn write_extent(sf: SparseFile&, start: i64, len: i64) -> i64 {
     if sf.size < 0 || sf.size > 64 || start < 0 || len < 0 || start + len > sf.size {
         return 1;
     }
-    for i in start..start + len { sf.allocated[i] = true; }
+    for i in start..start + len { sf.allocated[(i) & 63] = true; }
     return 0;
 }
 
-fn punch_hole(sf: SparseFile&, start: i64, len: i64) -> i64 {
+inline fn punch_hole(sf: SparseFile&, start: i64, len: i64) -> i64 {
     if sf.size < 0 || sf.size > 64 || start < 0 || len < 0 || start + len > sf.size {
         return 1;
     }
-    for i in start..start + len { sf.allocated[i] = false; }
+    for i in start..start + len { sf.allocated[(i) & 63] = false; }
     return 0;
 }
 
-fn data_extents(sf: SparseFile&, start: i64, end_pos: i64, extents: Extent[>..]&, data_bytes: i64&) -> i64 {
+inline fn data_extents(sf: SparseFile&, start: i64, end_pos: i64, extents: Extent[>..]&, data_bytes: i64&) -> i64 {
     data_bytes = 0;
     if sf.size < 0 || sf.size > 64 { return 1; }
     if start < 0 || end_pos < start || end_pos > sf.size {
@@ -54,6 +54,6 @@ fn data_extents(sf: SparseFile&, start: i64, end_pos: i64, extents: Extent[>..]&
     return 0;
 }
 
-fn verify_bytes(sf: SparseFile&, s: i64, e: i64, got: i64) -> bool {
+inline fn verify_bytes(sf: SparseFile&, s: i64, e: i64, got: i64) -> bool {
     return fs_sparse_core::count_allocated(sf.allocated, s, e) == got;
 }

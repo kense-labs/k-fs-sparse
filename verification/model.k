@@ -27,4 +27,10 @@ fn main() {
             k += 1;
         }
     }
+    let sd = fs_sparse::seek_data(sf, 0);
+    let sh = fs_sparse::seek_hole(sf, 1);
+    let hb = fs_sparse::hole_bytes(sf, 0, 8);
+    let al = fs_sparse::is_allocated(sf, 2);
+    let tr = fs_sparse::truncate_sparse(sf, 5);
+    law(k, true, tr == 0, sd == 1 && sh == 4 && hb == 3 && al && sf.size == 5);
 }

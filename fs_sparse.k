@@ -33,6 +33,47 @@ inline fn punch_hole(sf: SparseFile&, start: i64, len: i64) -> i64 {
     return 0;
 }
 
+inline fn is_allocated(sf: SparseFile&, offset: i64) -> bool {
+    if sf.size < 0 || sf.size > 64 || offset < 0 || offset >= sf.size { return false; }
+    return sf.allocated[offset & 63];
+}
+
+inline fn seek_data(sf: SparseFile&, offset: i64) -> i64 {
+    if sf.size < 0 || sf.size > 64 || offset < 0 || offset >= sf.size { return -1; }
+    var i = offset;
+    while i < sf.size {
+        if sf.allocated[i & 63] { return i; }
+        i += 1;
+    }
+    return -1;
+}
+
+inline fn seek_hole(sf: SparseFile&, offset: i64) -> i64 {
+    if sf.size < 0 || sf.size > 64 || offset < 0 || offset >= sf.size { return -1; }
+    var i = offset;
+    while i < sf.size {
+        if !sf.allocated[i & 63] { return i; }
+        i += 1;
+    }
+    return sf.size;
+}
+
+inline fn hole_bytes(sf: SparseFile&, start: i64, end_pos: i64) -> i64 {
+    if sf.size < 0 || sf.size > 64 || start < 0 || end_pos < start || end_pos > sf.size {
+        return -1;
+    }
+    return (end_pos - start) - fs_sparse_core::count_allocated(sf.allocated, start, end_pos);
+}
+
+inline fn truncate_sparse(sf: SparseFile&, new_size: i64) -> i64 {
+    if new_size < 0 || new_size > 64 { return 1; }
+    if new_size < sf.size {
+        for i in new_size..sf.size { sf.allocated[i & 63] = false; }
+    }
+    sf.size = new_size;
+    return 0;
+}
+
 inline fn data_extents(sf: SparseFile&, start: i64, end_pos: i64, extents: Extent[>..]&, data_bytes: i64&) -> i64 {
     data_bytes = 0;
     if sf.size < 0 || sf.size > 64 { return 1; }
@@ -41,9 +82,9 @@ inline fn data_extents(sf: SparseFile&, start: i64, end_pos: i64, extents: Exten
     }
     var i = start;
     while i < end_pos {
-        if sf.allocated[i] {
+        if sf.allocated[i & 63] {
             let run_start = i;
-            while i < end_pos && sf.allocated[i] { i += 1; }
+            while i < end_pos && sf.allocated[i & 63] { i += 1; }
             let run_len = i - run_start;
             extents.push(Extent { offset: run_start, length: run_len });
             data_bytes += run_len;

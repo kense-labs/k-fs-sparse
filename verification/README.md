@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d5df4ae36c95a473a95b32e95f4052683d697ff8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `4cd5a7a7c4440f9a40c3b317edd2c1bfd34b688c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为稀疏文件数据区段映射表，按块追踪已分配数据区与隐式零洞，支持打洞与窗口内数据区段聚合查询。
-- [独立判据及枚举](model.k) 生成 39 个观察值，期望为真的有 21 个，为假的有 18 个。
+- [独立判据及枚举](model.k) 生成 40 个观察值，期望为真的有 22 个，为假的有 18 个。
 - 输入边界为在 16 块文件写入两段数据并打洞后，枚举窗口起点 -1..16 与终点 0..17，核对区段计数与已分配字节和。
-- 契约文件 SHA-256 为 `f675e1f2f2d8cde1fe992c657f54bd80a9e7619f2452736368ba1f5093eaa454`。
+- 契约文件 SHA-256 为 `bdf5fa4f6dc497602cab3c8356503b281fccc6afe526dc08a9e0a3c05d9d1ef7`。
 
 ## 结果
 
 ```text
-states: 77 generated, 39 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=38 Evaluate=38
-VERDICT: PASS
 states: 79 generated, 40 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=39 Evaluate=39
+VERDICT: PASS
+states: 81 generated, 41 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=40 Evaluate=40
 VERDICT: PASS
 ```
 

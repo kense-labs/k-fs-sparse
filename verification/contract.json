@@ -4,5 +4,12 @@
   "mutant": [
     "if start < 0 || end_pos < start || end_pos > sf.size",
     "if start < 0 || end_pos <= start || end_pos > sf.size"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 40,
+    "prefix": 39,
+    "previousFull": 39,
+    "previousSource": "d5df4ae36c95a473a95b32e95f4052683d697ff8",
+    "preservedRowsSha256": "2500320897f97d5be9d5c0fa7fbd5fc42e872aa53528e4b7c53caeb3d0f4d0ca"
+  }
 }
